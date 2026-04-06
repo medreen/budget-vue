@@ -1,0 +1,25 @@
+Building my vue application
+JS ===> user interactivity & reactivity
+
+*user interactivity* ---> allowing a user to interact with an appplication through user based actions(events) i.e click, scroll, zoom, hover, etc   
+
+*reactivity* ---> JS automatically updating data e.g a product table that updates when a user adds a product.
+*static applicatiion* ---> no updating based on data changes.
+*dynamic application* ---> an aplication that updates based on data changes.
+
+data() ---> a place to store values that Vue shows and updates on the screen
+---it returns an object containing values that u want to display
+{{}} ---> interpolation syntax, used to display data on the screen
+
+
+*dynamic lists* ---> displaying data from an array using vue
+ 
+v-for ---> is used to lop through iterable data.
+
+
+async --> marks \a function as asynchronous
+ it automatically returns a promise
+
+ promise - represents a value that will be available later
+
+ await --> 

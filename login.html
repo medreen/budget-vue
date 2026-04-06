@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div id="login">
+      <h1>Login</h1>
+      <div>
+        <p style="
+            color: red">{{ error }}</p>
+        <form @submit.prevent="login">
+            <label for="email">Email</label>
+          <input
+            type="text"
+            placeholder="Email"
+            v-model="loginData.email"
+          /><br />
+          <label for="password">Password</label>
+          <input
+            type="password"
+            placeholder="Password"
+            v-model="loginData.password"
+          /><br />
+          <button type="submit">Login</button>
+        </form>
+      </div>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+      Vue.createApp({
+        data() {
+          return {
+            loginData: {
+              email: "",
+              password: "",
+            },
+            error: "",
+          };
+        },
+
+        methods: {
+          async login() {
+            try {
+              const response = await axios.post(
+                "http://localhost:5000/login",
+                {
+                  email: this.loginData.email,
+                  password: this.loginData.password,
+                },
+                {
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                }
+              );
+               const token = response.data.token
+               localStorage.setItem("token", token)
+               window.location.href = 'index.html'
+            }                
+            catch (error) {
+                this.error = "Invalid email or password"
+                console.log(error)
+            }
+          },
+        },
+
+        // created() {},
+      }).mount("#login");
+    </script>
+  </body>
+</html>

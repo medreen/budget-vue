@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="vueapp">
+        <p>Hello, Vue.js!</p>       
+        <div>
+        <form @submit.prevent="addBudget">
+            <label for="budget">Budget Title</label>
+            <input type="text" name="budget" placeholder="Enter budget title" v-model="budgetData.title"><br>
+            <label for="amount">Amount</label>
+            <input type="number" name="amount" placeholder="Enter amount" v-model="budgetData.amount"><br>
+            <label for="date">Date</label>
+            <input type="date" name="date" placeholder="Enter date" v-model="budgetData.date"><br>
+            <button type="submit">Add Budget</button>
+        </form>
+        </div>
+
+         <div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="budget in budgets" :key="budget.id">
+                        <td>{{ budget.title }}</td>
+                        <td>{{ budget.amount }}</td>
+                        <td>{{ budget.date }}</td>
+                    </tr>                  
+                </tbody>
+            </table>            
+        </div>     
+
+        <!-- <input type="text" v-model="message">
+        <p>{{ message }}</p> -->
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+    Vue.createApp({
+        data() {
+            return {
+                budgets: [],
+                budgetData: {
+                    title: "",
+                    amount: 0,
+                    date: "",
+                }
+            }           
+        },
+       methods:{
+        async fetchBudgets() {
+        try{
+           const token = localStorage.getItem("token"); 
+           const response = await axios.get('http://127.0.0.1:5000/budget', {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
+            console.log(response)
+           this.budgets = response.data.budgets;
+           console.log(this.budgets);
+        } catch (error) {
+            console.error('Error fetching budgets:', error);
+        }
+        },
+        async addBudget(){
+           try {
+                const token = localStorage.getItem("token"); 
+                await axios.post('http://127.0.0.1:5000/budget', this.budgetData, {
+                    headers: {
+                    Authorization: `Bearer ${token}`
+                }
+                })
+
+                this.fetchBudgets()
+
+                this.budgetData = {
+                    title: "",
+                    amount: 0,
+                    date: "",
+                }
+           } catch(err){
+            console.error('Error fetching budgets:', err)
+           }
+        }
+       },
+       created(){
+        this.fetchBudgets();
+       }       
+    }).mount('#vueapp');
+</script>
+</body>
+</html>
